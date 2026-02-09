@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>GraphQL Client - Users</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, button { margin: 5px 0; padding: 5px; }
+    .user { border: 1px solid #ccc; padding: 5px; margin: 5px 0; }
+  </style>
+</head>
+<body>
+    <h1>GraphQL Users Client</h1>
+
+    <h2>Crear usuario</h2>
+    <input id="create-name" placeholder="Nombre">
+    <input id="create-email" placeholder="Email">
+    <input id="create-age" type="number" placeholder="Edad">
+    <button onclick="createUser()">Crear</button>
+
+    <h2>Actualizar usuario</h2>
+    <input id="update-id" type="number" placeholder="ID">
+    <input id="update-name" placeholder="Nombre">
+    <input id="update-email" placeholder="Email">
+    <input id="update-age" type="number" placeholder="Edad">
+    <button onclick="updateUser()">Actualizar</button>
+
+    <h2>Eliminar usuario</h2>
+    <input id="delete-id" type="number" placeholder="ID">
+    <button onclick="deleteUser()">Eliminar</button>
+
+    <h2>Usuarios</h2>
+    <button onclick="getUsers()">Cargar usuarios</button>
+    <div id="users"></div>
+
+    <h2>Consultar usuario por ID</h2>
+    <input id="get-id" type="number" placeholder="ID">
+    <button onclick="getUserById()">Buscar</button>
+    <div id="user-by-id"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

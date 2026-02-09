@@ -1,0 +1,30 @@
+type User {
+  id: Int!
+  name: String!
+  email: String!
+  age: Int!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  age: Int!
+}
+
+input UpdateUserInput {
+  id: Int!
+  name: String
+  email: String
+  age: Int
+}
+
+type Query {
+  users: [User]!
+  user(id: Int!): User
+}
+
+type Mutation {
+  createUser(createUserInput: CreateUserInput!): User!
+  updateUser(id: Int, updateUserInput: UpdateUserInput!): User!
+  removeUser(id: Int): User!
+}

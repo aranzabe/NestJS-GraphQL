@@ -1,0 +1,135 @@
+{
+  "info": {
+    "_postman_id": "32127aba-9997-4e66-84bd-7dd1d71e4241",
+    "name": "GraphQL NestJS Array",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "14427278"
+  },
+  "item": [
+    {
+      "name": "personas Consultar",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query {\n  users {\n    id      \n    name\n    email\n    age\n  }\n}",
+            "variables": ""
+          }
+        },
+        "url": {
+          "raw": "localhost:9090/graphql",
+          "host": [
+            "localhost"
+          ],
+          "port": "9090",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "persona id Consultar",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "query($id: Int!) {\n    user(id: $id) {\n        id\n        name\n        email\n        age\n    }\n}",
+            "variables": "{\n  \"id\": 1\n}"
+          }
+        },
+        "url": {
+          "raw": "localhost:9090/graphql",
+          "host": [
+            "localhost"
+          ],
+          "port": "9090",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "persona id Eliminar",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation($id: Int!) {\n      removeUser(id: $id) {\n        id\n        name\n      }\n    }",
+            "variables": "{\n  \"id\": 2\n}"
+          }
+        },
+        "url": {
+          "raw": "localhost:9090/graphql",
+          "host": [
+            "localhost"
+          ],
+          "port": "9090",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "persona Añadir",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": " mutation($input: CreateUserInput!) {\n      createUser(createUserInput: $input) {\n        id\n        name\n        email\n        age\n      }\n    }",
+            "variables": "{\n  \"input\": {\n    \"name\": \"Jesús\",\n    \"email\": \"jesus@example.com\",\n    \"age\": 25\n  }\n}"
+          }
+        },
+        "url": {
+          "raw": "localhost:9090/graphql",
+          "host": [
+            "localhost"
+          ],
+          "port": "9090",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "persona Actualizar",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "graphql",
+          "graphql": {
+            "query": "mutation($id: Int!, $input: UpdateUserInput!) {\n      updateUser(id: $id, updateUserInput: $input) {\n        name\n        email\n        age\n      }\n    }",
+            "variables": "{\n  \"id\":2,\n  \"input\": {\n    \"name\": \"Diego\",\n    \"email\": \"diego@example.com\",\n    \"age\": 25\n  }\n}\n"
+          }
+        },
+        "url": {
+          "raw": "localhost:9090/graphql",
+          "host": [
+            "localhost"
+          ],
+          "port": "9090",
+          "path": [
+            "graphql"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

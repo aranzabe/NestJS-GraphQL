@@ -9,6 +9,10 @@ export class CreateUserInput {
     name: string;
 
     @Field()
+    @IsString()
+    pass: string;
+
+    @Field()
     @IsEmail()
     email: string;
 

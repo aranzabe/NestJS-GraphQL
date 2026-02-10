@@ -583,6 +583,24 @@ query($id: Int!) {
 
 ![alt text](image.png)
 
+Aunque este entorno está obsoleto y desde el 14/04/2025 se usa este otro entorno:
+![alt text](image-1.png)
+
+Para activarlo ponemos la variable ***graphiql*** a ***true***
+```typescript
+@Module({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    UsersModule,
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      autoSchemaFile: true, // genera el schema automáticamente
+      graphiql: true, // habilita GraphiQL para pruebas
+    }),
+  ],
+})
+export class AppModule {}
+```
 
 ---
 

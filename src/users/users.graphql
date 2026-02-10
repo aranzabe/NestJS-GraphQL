@@ -1,6 +1,7 @@
 type User {
   id: Int!
   name: String!
+  pass: String!
   email: String!
   age: Int!
 }
@@ -8,12 +9,14 @@ type User {
 input CreateUserInput {
   name: String!
   email: String!
+  pass: String!
   age: Int!
 }
 
 input UpdateUserInput {
   id: Int!
   name: String
+  pass: String
   email: String
   age: Int
 }
@@ -24,7 +27,7 @@ type Query {
 }
 
 type Mutation {
-  createUser(createUserInput: CreateUserInput!): User!
-  updateUser(id: Int, updateUserInput: UpdateUserInput!): User!
-  removeUser(id: Int): User!
+  createUser(createUserInput: CreateUserInput!): User
+  updateUser(id: Int, updateUserInput: UpdateUserInput!): User
+  removeUser(id: Int): User
 }

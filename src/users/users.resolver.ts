@@ -49,10 +49,9 @@ export class UsersResolver {
   @Mutation(() => User, { name: 'removeUser', nullable: true })
   remove(@Args('id', { type: () => Int }) id: number) {
     try {
-      const user = this.usersService.findOne(id);
-      if (!user) throw new NotFoundException(`Usuario con ID ${id} no encontrado`);
-      this.usersService.remove(id);
-      return user; // Ahora devuelve directamente el User eliminado
+      const user = this.usersService.remove(id);
+      if (!user) throw new NotFoundException(`Usuario con ID ${id} no encontrado`);     
+      return user; 
     } catch (err) {
       if (err instanceof NotFoundException) {
         return null; // nullable

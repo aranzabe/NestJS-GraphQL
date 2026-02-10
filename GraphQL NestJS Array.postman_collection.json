@@ -14,7 +14,7 @@
         "body": {
           "mode": "graphql",
           "graphql": {
-            "query": "query {\n  users {\n    id      \n    name\n    email\n    age\n  }\n}",
+            "query": "query {\n  users {\n    id      \n    name\n    email\n    pass\n    age\n  }\n}",
             "variables": ""
           }
         },
@@ -89,8 +89,8 @@
         "body": {
           "mode": "graphql",
           "graphql": {
-            "query": " mutation($input: CreateUserInput!) {\n      createUser(createUserInput: $input) {\n        id\n        name\n        email\n        age\n      }\n    }",
-            "variables": "{\n  \"input\": {\n    \"name\": \"Jesús\",\n    \"email\": \"jesus@example.com\",\n    \"age\": 25\n  }\n}"
+            "query": " mutation($input: CreateUserInput!) {\n      createUser(createUserInput: $input) {\n        id\n        name\n        pass\n        email\n        age\n      }\n    }",
+            "variables": "{\n  \"input\": {\n    \"name\": \"Jesús\",\n    \"email\": \"jesus@example.com\",\n    \"pass\":\"1234\",\n    \"age\": 25\n  }\n}"
           }
         },
         "url": {
@@ -114,8 +114,8 @@
         "body": {
           "mode": "graphql",
           "graphql": {
-            "query": "mutation($id: Int!, $input: UpdateUserInput!) {\n      updateUser(id: $id, updateUserInput: $input) {\n        name\n        email\n        age\n      }\n    }",
-            "variables": "{\n  \"id\":2,\n  \"input\": {\n    \"name\": \"Diego\",\n    \"email\": \"diego@example.com\",\n    \"age\": 25\n  }\n}\n"
+            "query": "mutation($id: Int!, $input: UpdateUserInput!) {\n      updateUser(id: $id, updateUserInput: $input) {\n        id      \n        name\n        email\n        pass\n        age\n      }\n    }",
+            "variables": "{\n  \"id\":359,\n  \"input\": {\n    \"pass\": \"12345\",\n    \"age\": 18\n  }\n}\n"
           }
         },
         "url": {

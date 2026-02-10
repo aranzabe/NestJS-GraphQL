@@ -1,4 +1,4 @@
-const GRAPHQL_URL = "http://localhost:9090/graphql"; // Cambia si tu servidor está en otro puerto
+const GRAPHQL_URL = "http://localhost:9090/graphql";
 
 async function graphqlQuery(query, variables = {}) {
   const res = await fetch(GRAPHQL_URL, {
@@ -60,6 +60,7 @@ async function getUserById() {
 async function createUser() {
   const name = document.getElementById("create-name").value;
   const email = document.getElementById("create-email").value;
+  const pass = document.getElementById("create-pass").value;
   const age = parseInt(document.getElementById("create-age").value);
 
   const mutation = `
@@ -72,15 +73,20 @@ async function createUser() {
       }
     }
   `;
-  const data = await graphqlQuery(mutation, { input: { name, email, age } });
+
+  const data = await graphqlQuery(mutation, {
+    input: { name, email, pass, age }
+  });
+
   alert(`Usuario creado: ${JSON.stringify(data.createUser)}`);
   getUsers();
 }
 
 async function updateUser() {
   const id = parseInt(document.getElementById("update-id").value);
-  const name = document.getElementById("update-name").value;
-  const email = document.getElementById("update-email").value;
+  const name = document.getElementById("update-name").value || undefined;
+  const email = document.getElementById("update-email").value || undefined;
+  const pass = document.getElementById("update-pass").value || undefined;
   const ageVal = document.getElementById("update-age").value;
   const age = ageVal ? parseInt(ageVal) : undefined;
 
@@ -94,7 +100,12 @@ async function updateUser() {
       }
     }
   `;
-  const variables = { id, input: { name, email, age } };
+
+  const variables = {
+    id,
+    input: { name, email, pass, age }
+  };
+
   const data = await graphqlQuery(mutation, variables);
   alert(`Usuario actualizado: ${JSON.stringify(data.updateUser)}`);
   getUsers();
@@ -115,5 +126,4 @@ async function deleteUser() {
   getUsers();
 }
 
-// Carga inicial
 getUsers();

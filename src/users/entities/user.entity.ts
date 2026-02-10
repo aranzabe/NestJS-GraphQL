@@ -12,6 +12,10 @@ export class User {
     @Field()
     email: string;
 
+    @Field()
+    pass: string;
+    
+
     @Field(() => Int)
     age: number;
 

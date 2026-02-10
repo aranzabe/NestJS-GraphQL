@@ -14,12 +14,14 @@ export class UsersService {
       id: 1,
       name: 'Marta',
       email: 'marta@example.com',
+      pass: '1234',
       age: 30
     },
     {
       id: 2,
       name: 'José',
       email: 'jose@example.com',
+      pass: '1234',
       age: 25
     }
   ];
@@ -38,6 +40,7 @@ export class UsersService {
       user.id = this.generateUniqueId();
       user.name = createUserInput.name;
       user.email = createUserInput.email;
+      user.pass = createUserInput.pass;
       user.age = createUserInput.age;
       this.users.push(user);
       this.logger.log(`Usuario creado: ${JSON.stringify(user)}`);
@@ -84,14 +87,14 @@ export class UsersService {
   remove(id: number) {
     const userIndex = this.users.findIndex(user => user.id === id);
     
-      if (userIndex === -1) {
-        //return { msg: 'User not found' };
-        this.logger.warn(`Intento de eliminar usuario con ID ${id} que no existe`);
-        throw new NotFoundException(`Usuario con ID ${id} no encontrado`);
-      }
+    if (userIndex === -1) {
+      //return { msg: 'User not found' };
+      this.logger.warn(`Intento de eliminar usuario con ID ${id} que no existe`);
+      return null;
+    }
 
-      const deletedUser = this.users.splice(userIndex, 1)[0];
-      this.logger.log(`Usuario eliminado: ${JSON.stringify(deletedUser)}`);
-      return { msg: 'User deleted successfully', deletedUser };
+    const deletedUser = this.users.splice(userIndex, 1)[0];
+    this.logger.log(`Usuario eliminado: ${JSON.stringify(deletedUser)}`);
+    return  deletedUser; // Devolvemos el usuario eliminado directamente
   }
 }

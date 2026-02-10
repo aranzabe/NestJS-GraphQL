@@ -13,6 +13,11 @@ export class UpdateUserInput extends PartialType(CreateUserInput) {
 
     @Field({ nullable: true })
     @IsOptional()
+    @IsString()
+    pass?: string;
+
+    @Field({ nullable: true })
+    @IsOptional()
     @IsEmail()
     email?: string;
 

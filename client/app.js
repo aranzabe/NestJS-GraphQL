@@ -91,19 +91,20 @@ async function updateUser() {
   const age = ageVal ? parseInt(ageVal) : undefined;
 
   const mutation = `
-    mutation($id: Int!, $input: UpdateUserInput!) {
-      updateUser(id: $id, updateUserInput: $input) {
-        id
-        name
-        email
-        age
-      }
+  mutation($id: Int!, $updateUserInput: UpdateUserInput!) {
+    updateUser(id: $id, updateUserInput: $updateUserInput) {
+      id
+      name
+      email
+      age
+      pass
     }
-  `;
+  }
+`;
 
   const variables = {
     id,
-    input: { name, email, pass, age }
+    updateUserInput: { name, email, pass, age }
   };
 
   const data = await graphqlQuery(mutation, variables);

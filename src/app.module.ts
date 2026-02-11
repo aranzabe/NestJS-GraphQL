@@ -10,7 +10,8 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
     UsersModule,
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
-      autoSchemaFile: true, // genera el schema automáticamente
+      typePaths: ['./**/*.graphql'], 
+      //autoSchemaFile: true, // genera el schema automáticamente
       graphiql: true, // habilita GraphiQL para pruebas
     }),
   ],

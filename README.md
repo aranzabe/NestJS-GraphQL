@@ -39,11 +39,12 @@ import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
     UsersModule,
     GraphQLModule.forRoot<ApolloDriverConfig>({
       driver: ApolloDriver,
+      //typePaths: ['./**/*.graphql'], 
       autoSchemaFile: true, // genera el schema automáticamente
+      graphiql: true, // habilita GraphiQL para pruebas
     }),
   ],
 })
-export class AppModule {}
 
 
 /*
@@ -56,6 +57,14 @@ GraphQLModule.forRoot<ApolloDriverConfig>({
   path: 'api', // ahora será http://localhost:3000/api
 })
 
+*/
+
+
+/*
+Solo sería necesario users.graphql.ts si quieres definir el schema manualmente. Con autoSchemaFile: true, NestJS genera el schema automáticamente a partir de tus resolvers y DTOs.
+GraphQLModule.forRoot({
+typePaths: ['./** /*.graphql'], Si quieres usar archivos .graphql para definir el schema
+})
 */
 ```
 
@@ -351,6 +360,7 @@ Si usas `autoSchemaFile: true` en `GraphQLModule`, **NestJS genera el schema aut
 type User {
   id: Int!
   name: String!
+  pass: String!
   email: String!
   age: Int!
 }
@@ -358,12 +368,13 @@ type User {
 input CreateUserInput {
   name: String!
   email: String!
+  pass: String!
   age: Int!
 }
 
 input UpdateUserInput {
-  id: Int!
   name: String
+  pass: String
   email: String
   age: Int
 }
@@ -374,11 +385,28 @@ type Query {
 }
 
 type Mutation {
-  createUser(createUserInput: CreateUserInput!): User!
-  updateUser(id: Int, updateUserInput: UpdateUserInput!): User!
-  removeUser(id: Int): User!
+  createUser(createUserInput: CreateUserInput!): User
+  updateUser(id: Int, updateUserInput: UpdateUserInput!): User
+  removeUser(id: Int): User
 }
 
+```
+
+Si en **app.module.ts** configuramos el `autoSchemaFile: false` y la siguiente configuración, sí se usaría el archivo de definición de esquemas:
+
+```
+@Module({
+  imports: [
+    ConfigModule.forRoot({ isGlobal: true }),
+    UsersModule,
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+      typePaths: ['./**/*.graphql'], 
+      //autoSchemaFile: true, // genera el schema automáticamente
+      graphiql: true, // habilita GraphiQL para pruebas
+    }),
+  ],
+})
 ```
 
 ---

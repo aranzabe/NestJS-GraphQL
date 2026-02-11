@@ -29,3 +29,11 @@ GraphQLModule.forRoot<ApolloDriverConfig>({
 })
 
 */
+
+
+/*
+Solo sería necesario users.graphql.ts si quieres definir el schema manualmente. Con autoSchemaFile: true, NestJS genera el schema automáticamente a partir de tus resolvers y DTOs.
+GraphQLModule.forRoot({
+typePaths: ['./** /*.graphql'], Si quieres usar archivos .graphql para definir el schema
+})
+*/
